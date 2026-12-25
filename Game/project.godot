@@ -1,0 +1,13 @@
+config_version=5
+[application]
+config/name="归航"
+run/main_scene="res://Main.tscn"
+config/features=PackedStringArray("4.8", "C#", "GL Compatibility")
+[display]
+window/size/viewport_width=1100
+window/size/viewport_height=680
+window/stretch/mode="canvas_items"
+[dotnet]
+project/assembly_name="Ithaca"
+[rendering]
+renderer/rendering_method="gl_compatibility"
