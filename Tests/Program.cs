@@ -18,3 +18,26 @@ for (int seed = 0; seed < 1000; seed++)
     if (r.Actions != 3 || r.Shield != 0) throw new Exception("reset");
 }
 Console.WriteLine("1000 seeds passed");
+
+static void Check(bool ok){if(!ok)throw new Exception("Battle regression");}
+int wins=0;
+for(int seed=0;seed<1000;seed++){
+    var b=new Battle(seed);
+    Check(!b.Play(Move.Smash,0,0)&&!b.Play(Move.Slash,0)&&b.Actions==3);
+    while(!b.Over && b.Turn<60){
+        foreach(var m in new[]{Move.Shoot,Move.Guard,Move.Dodge})
+            for(int i=0;i<5;i++)if(b.Play(m,i))Check(b.Dice[i]==0&&!b.Play(m,i));
+        int hp=b.Hp,loss=b.Loss;
+        b.End();
+        Check(b.Hp==Math.Max(0,hp-loss));
+    }
+    Check(b.Over);if(b.Enemy==0)wins++;
+}
+Check(wins>0);
+var example=Enumerable.Range(0,10000).Select(i=>new Battle(i))
+    .First(b=>b.Flow==-1&&b.Dice[2]+b.Dice[3]+b.Dice[4]>=11);
+Check(example.Play(Move.Approach,0)&&example.Intent==6&&example.Play(Move.Approach,1));
+Check(!example.Play(Move.Smash,2,2,3)&&example.Play(Move.Smash,2,3,4)&&example.Enemy==9);
+example.End();Check(example.Distance==1&&example.Actions==3);
+Check(example.Play(Move.Approach,0));example.End();Check(example.Distance==0);
+Console.WriteLine($"1000 battles completed, {wins} wins");
