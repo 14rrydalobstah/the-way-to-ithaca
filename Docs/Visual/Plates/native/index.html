@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><title>归航 · 原画分层</title>
+<style>body{background:#091526;color:#ffca89;font:16px system-ui;margin:2vw}main{position:relative;aspect-ratio:1594/987;background:#354557;overflow:hidden}img{position:absolute}label{display:inline-block;padding:6px 12px}input{accent-color:#f59747}nav{margin-bottom:1em}main,nav{max-width:1250px;margin:auto}</style>
+<nav>归航　·　原画分层　<button onclick="document.querySelectorAll('input').forEach(b=>{b.checked=true;b.onchange()})">全部显示</button><br></nav><main></main>
+<script>
+const parts={
+  "sky": [
+    0,
+    75
+  ],
+  "sea": [
+    0,
+    663
+  ],
+  "top": [
+    0,
+    0
+  ],
+  "bottom": [
+    0,
+    911
+  ],
+  "ship": [
+    52,
+    353
+  ],
+  "oracle": [
+    825,
+    126
+  ],
+  "amphora": [
+    839,
+    478
+  ],
+  "wreath": [
+    904,
+    467
+  ],
+  "surf": [
+    0,
+    666
+  ]
+};
+const names=['夜空与岛屿','海面','上回纹','下回纹','船与船员','哀悼者','陶罐','花环','前浪'];
+Object.entries(parts).forEach(([key,[x,y]],i)=>{
+ const im=new Image(),box=document.createElement('input'),label=document.createElement('label');
+ im.onload=()=>im.style.width=100*im.naturalWidth/1594+'%';
+ im.src=key+'.png';im.style.left=x*100/1594+'%';im.style.top=y*100/987+'%';
+ document.querySelector('main').append(im);box.type='checkbox';box.checked=true;
+ box.onchange=()=>im.hidden=!box.checked; label.append(box,names[i]);document.querySelector('nav').append(label)
+})
+</script>

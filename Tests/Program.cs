@@ -41,3 +41,16 @@ Check(!example.Play(Move.Smash,2,2,3)&&example.Play(Move.Smash,2,3,4)&&example.E
 example.End();Check(example.Distance==1&&example.Actions==3);
 Check(example.Play(Move.Approach,0));example.End();Check(example.Distance==0);
 Console.WriteLine($"1000 battles completed, {wins} wins");
+var journey=new Expedition(17);
+var initial=journey.View();
+Check((string)initial["phase"]=="chart");
+Console.WriteLine(initial["map"]["nodes"].AsArray().Count);
+var js=new Jint.Engine();
+foreach(string file in new[]{"Rules","Commands"}){
+    using var data=typeof(Expedition).Assembly.GetManifestResourceStream("Ithaca.Core."+file+".js");
+    using var reader=new StreamReader(data!);
+    js.Execute(reader.ReadToEnd());
+}
+var score=js.Evaluate(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"Replay.js"))).ToString();
+Console.WriteLine(score);
+Check(score=="{\"won\":9,\"lost\":91}");
