@@ -73,6 +73,11 @@ public partial class Main
         if(live){
             Line("选择金色落点启航    ·    仅落点触发遭遇    ·    首领必停"+((string)v["rows"][1][0]["text"]).Split('。').Last(),15,Gold,0,y,1065,31,body);
             y+=36;
+            string unknownHint=(string)m["unknownHint"];
+            if(!string.IsNullOrEmpty(unknownHint)){
+                Line(unknownHint,15,Fog,0,y,1065,28,body);
+                y+=32;
+            }
         }
         return true;
     }

@@ -79,14 +79,14 @@ function screen(){
    line('航行骰 '+g.rolled+'   /   本次走 '+g.steps+' 格    ·    点击金色落点出航，仅落点触发遭遇，首领必停。'+(g.effects||''));
    row(...[-1,0,1].map(i=>button(['少走 1 格 · 1 补给','照常航行','多走 1 格 · 1 补给'][i+1],()=>g.preview(i),!i||!!g.supplies&&g.rolled+i>0,g.steps===g.rolled+i)),button('治疗 6 · 2 补给',()=>g.treat(),!g.treated&&g.supplies>=2&&g.hp<48));
   }
-  const map=v.map={stage,live,rolled:g.rolled,steps:g.steps,nodes:[],trail:g.trail,ways:live?g.paths.map(p=>[g.position,...p.via]):[]};
+  const map=v.map={stage,live,unknownHint:live&&g.paths.some(p=>p.t===2)?'本次可选未知落点：可能遇到战斗、获得补给、受到诅咒或触发其他事件。':'',rolled:g.rolled,steps:g.steps,nodes:[],trail:g.trail,ways:live?g.paths.map(p=>[g.position,...p.via]):[]};
   const entry=stage?g.trail.find(i=>g.ocean[i].stage===stage-1&&g.ocean[i].stop)??g.ocean.findIndex(n=>n.stage===stage-1&&n.stop):0;
   g.ocean.forEach((n,i)=>{
    const start=i===entry&&stage!==3;
    if(stage!==3&&!start&&n.stage!==stage)return;
    const k=live?g.paths.findIndex(p=>p.id===i):-1;
    const name=start?'入口':n.stop?n.name:labels[n.t]||'出发';
-   const tip=name+(n.name&&n.name!==name?'  '+n.name:'')+' · '+tides[n.tide]+(n.stop?'\n'+pact(n.boss):'');
+   const tip=name+(n.name&&n.name!==name?'  '+n.name:'')+' · '+tides[n.tide]+(n.stop?'\n'+pact(n.boss):'')+(!start&&n.t===2?'\n未知海域：落点可能遇到战斗、获得补给、受到诅咒或触发其他事件。':'');
    map.nodes.push({i,x:start?35:(n.stop?1360:n.x)+(stage===3?(n.stage||0)*1450:0),y:start?275:n.y,next:n.next,name,tip,here:i===g.position,kind:n.t,id:k>=0?cmd(action('travel',k)):-1});
   });
   v.rows.push([]);
