@@ -132,6 +132,7 @@ function screen(){
  }else if(g.phase==='loot'){
   v.prize={skill:g.offers[0][0]==='skill'?g.offers[0][1]:-1,selected:offer,worked:g.worked,types:g.offers.map(o=>o[0]),silver:g.elite||g.ocean[g.position].t===10?6:3};
   line('银币 +'+v.prize.silver+'     ·     剩余生命 '+g.hp+'/48     ·     战后恢复 '+g.recovered+'     ·     战技槽 '+g.slots);
+   if(g.level===0&&g.deck.length<g.slots)line('新开了一个战技槽，新战技可以直接装上，不必换下原来的战技');
   if(g.newRelic!=null)line(pact(g.newRelic));
   if(!g.worked){
    line('可先免费进化一颗骰子，选择战利品后离开');

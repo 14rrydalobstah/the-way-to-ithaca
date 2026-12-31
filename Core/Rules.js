@@ -537,7 +537,7 @@ class Voyage{
  this.r=(this.seed^Math.imul(this.level+1,2246822519))>>>0;
  this.fx={};this.log.push('击败 '+this.foe[0]);if(this.campaign?this.final:this.level===7){this.phase=this.campaign?'harbor':'won';return}
  if(this.campaign)this.silver+=this.elite||this.ocean[this.position].t===10?6:3;
- this.worked=false;this.phase='loot';this.recovered=Math.min(48-this.hp,6*this.has(8)+5*this.hasRelic(31));this.hp+=this.recovered;this.slots=5+Math.floor((this.level+1)/2);
+ this.worked=false;this.phase='loot';this.recovered=Math.min(48-this.hp,6*this.has(8)+5*this.hasRelic(31));this.hp+=this.recovered;this.slots=Math.max(6,5+Math.floor((this.level+1)/2));
  const pick=a=>a.length?a[this.rand(a.length)]:undefined,max=Math.max(...this.dice.map(d=>d.length));
  const s=pick(skills.map((_,i)=>i).filter(i=>!this.deck.includes(i)&&!this.reserve.includes(i)&&(i===38||i===32&&max>=8||i<20||i>=26&&i<=28||i===22||i===23||max>=[8,10,0,0,16,15,0,0,0,20][i-20])));
  this.offers=[['skill',this.level%2?s:pick([30,31,33,34,35,36,37,38].filter(i=>!this.deck.includes(i)&&!this.reserve.includes(i)))??s ],['gift',pick(gifts.map((_,i)=>i).filter(i=>!this.has(i)&&(this.level%2||i>=20)))??gifts.findIndex((_,i)=>!this.has(i))], [pick(['雷','盾','数字','数字',...(this.dice.length<7?['D6','D4']:[]),'命运'])]];
