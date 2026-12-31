@@ -97,6 +97,8 @@ function screen(){
   v.battle={boss:!!g.ocean?.[g.position]?.stop,round:g.round,left:g.left,cap:g.cap,values:g.pool.map(d=>d?.[0]||0),hp:g.hp,guard:g.guard,enemy:g.enemy,max:g.foe[1],name:g.foe[0],dist:g.dist,kind:g.kind,plan:(g.incoming!==g.intent?'流血打断':g.kind===1?'射刺':g.plan[0])+'   伤害 '+g.incoming+'   预计失血 '+Math.max(0,g.incoming-g.guard-g.spare)};
   line(g.trait+'   '+(g.tell||'')+'   护甲 '+(g.foe[3]||0)+(g.kind===2?'   岩甲 '+g.shell:'')+'   流血 '+g.bleed+(g.mark?'   已标记':''));
   line(g.log.at(-1));
+  const close=g.deck.filter(id=>g.range(id)===0);
+  if(g.dist>0&&close.some(id=>g.blocked(id)))line('当前距离 '+g.dist+'，'+close.map(id=>g.skill(id)[0]).join('、')+'需要贴船。前进可以靠近。');
   if(g.reaction||g.has(21)||g.seal||g.bonus||g.spare)line([g.reaction?'后撤先受 '+g.reaction+' 伤':'',g.has(21)?'前进至贴船撞击 8 伤':'',g.seal?'下回合封锁 '+g.seal+' 骰':'',g.bonus?'下击 +'+g.bonus:'',g.spare?'余力盾 +'+g.spare:''].filter(Boolean).join('  ·  '));
   if(g.heads)row(...g.heads.map((h,i)=>button('蛇首组 '+(i+1)+' · '+h,()=>g.target(i),h>0,i===g.focus)));
   v.battle.controls=v.rows.length;
