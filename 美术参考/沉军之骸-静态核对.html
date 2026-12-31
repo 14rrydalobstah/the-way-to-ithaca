@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>归航 · 沉军之骸静态核对</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0c121d;color:#ecdac2;font:16px/1.65 "Microsoft YaHei",sans-serif;margin:0 auto;padding:3vw;max-width:1750px}
+header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #77543d;margin-bottom:20px}
+h1{margin:0 0 8px;font:normal clamp(1.6rem,3vw,2.5rem) "STSong","SimSun",serif;letter-spacing:.09em;color:#ffc68d}
+small{letter-spacing:.15em;color:#cd9e77}
+button{background:transparent;font:inherit;color:inherit;padding:6px 18px;cursor:pointer;border:1px solid #75543e}
+button[aria-pressed=true]{background:#d7985f;color:#140e0a}
+main{display:grid;grid-template-columns:1fr 1fr;gap:2vw}
+figure{margin:20px 0 0}
+figcaption{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+a{color:#d6a47b;font-size:.85em}
+.crop{position:relative;overflow:hidden;background:#080e18;aspect-ratio:3/2}
+img{position:absolute;display:block;height:auto}
+p{margin:1em 0;max-width:62em}
+footer{color:#99abba;font-size:.88em}
+@media(max-width:850px){main{grid-template-columns:1fr}}
+</style>
+<header><h1>沉军之骸</h1><small>归航　 /　 静态原画核对　 01</small></header>
+<nav aria-label="对照部位"></nav>
+<main>
+<figure><figcaption>残披风定稿　·　造型依据<a href="沉军之骸-残披风定稿.png">查看原图 ↗</a></figcaption>
+<div class="crop"><img src="沉军之骸-残披风定稿.png" alt="残披风定稿"></div></figure>
+<figure><figcaption>旧实机　·　待修正<a href="../Ithaca/Docs/Visual/Review/audit-hd-ruler-30-4.png">查看完整截图 ↗</a></figcaption>
+<div class="crop"><img src="../Ithaca/Docs/Visual/Review/audit-hd-ruler-30-4.png" alt="旧实机截图"></div></figure>
+</main>
+<p aria-live="polite"></p>
+<footer>两侧都直接读取原文件。局部视图按部位放大，旧截图受屏幕分辨率限制。此页仅用于核对，未生成新造型。</footer>
+<script>
+const sections=[
+ ['整体轮廓',[0,0,1536,1024],[408,193,603,402],'定稿中，两臂向两侧展开，巨肩、斜剑和断旗撑开整个画面。旧版把肩、肘、剑柄收到了身侧，整体显得窄而直。'],
+ ['破盔与肩甲',[40,0,1170,520],[498,198,378,168],'保留破盔黑腔、偏斜盔缨，以及画面左侧高耸的多层肩甲。肩上的战士行列要清晰可辨，右肩明显更低。'],
+ ['胸腔与披风',[417,272,615,460],[595,304,200,150],'定稿的缺口偏左，边缘由残甲和垂布围出。黑披风从左边遮住一部分，右边露出夜空。旧版缺口纵向拉长，几乎贯穿胸腹。'],
+ ['持剑臂',[0,220,715,800],[482,300,268,300],'画面左侧的手握在身体外侧，剑刃向右下方斜入海浪。旧版肘部出现圆形黑块，剑横在腰前，被船首挡住。'],
+ ['面具与锚链',[170,216,538,546],[528,303,172,175],'定稿里悲面和长锚链分布在不同高度，挂在垂落的布带和残甲之间。旧版肩下的悲面缺失，垂链也明显缩短。']
+];
+function show(i){
+ const row=sections[i];
+ document.querySelectorAll('img').forEach((img,k)=>{
+   const [x,y,w,h]=row[k+1];
+   img.parentElement.style.aspectRatio=w+'/'+h;
+   img.style.width=(k?1540:1536)*100/w+'%';
+   img.style.left=-100*x/w+'%';
+   img.style.top=-100*y/h+'%';
+ });
+ document.querySelector('p').textContent=row[3];
+ document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+}
+sections.forEach(([name],i)=>{
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>show(i);
+ document.querySelector('nav').append(b);
+});
+show(0);
+</script>
+</html>
