@@ -178,9 +178,53 @@ class Voyage{
     this.ocean[n.detour].next=n.next.filter(id=>id!==n.detour)
    }
   }
+  this.openBranches();
   node(1430,275,6,[this.gate],{stage:2,name:'伊萨卡'})
  }
 
+  openBranches(){
+   // Add some adjacent forward branches. Keep narrow rows, and leave some single exits.
+   const columns=(stage)=>{
+    const cols=[];
+    this.ocean.forEach((n,i)=>{
+     if(n.stage!==stage||n.col==null||n.name==='隐蔽小港'||n.stop)return;
+     (cols[n.col]||=[]).push(i)
+    });
+    for(const col of Object.keys(cols)) cols[col].sort((a,b)=>this.ocean[a].y-this.ocean[b].y);
+    return cols
+   };
+   const crosses=(row,next,u,v)=>{
+    const ui=row.indexOf(u), vi=next.indexOf(v);
+    if(ui<0||vi<0)return true;
+    for(let i=0;i<row.length;i++)for(const id of this.ocean[row[i]].next){
+     const j=next.indexOf(id);
+     if(j<0)continue;
+     if((i-ui)*(j-vi)<0)return true
+    }
+    return false
+   };
+   for(let stage=0;stage<3;stage++){
+    const cols=columns(stage);
+    for(const col of Object.keys(cols).map(Number)){
+     const row=cols[col], next=cols[col+1]||[];
+     if(row.length<=2||next.length<=2)continue;
+     for(const id of row){
+      const from=this.ocean[id];
+      if(from.next.length!==1)continue;
+      if((id+stage*3+col)%3!==0)continue;
+      const current=from.next[0];
+      const idx=next.indexOf(current);
+      if(idx<0)continue;
+      const options=[];
+      if(idx>0)options.push(next[idx-1]);
+      if(idx<next.length-1)options.push(next[idx+1]);
+      options.sort((a,b)=>Number(this.ocean[a].t===this.ocean[current].t)-Number(this.ocean[b].t===this.ocean[current].t));
+      const pick=options.find(v=>v!==current&&!from.next.includes(v)&&!crosses(row,next,id,v));
+      if(pick!=null)from.next.push(pick)
+     }
+    }
+   }
+  }
  dock(){
   if(this.phase!=='harbor')return;
   this.position=this.ocean.length-1;this.trail.push(this.position);this.stops.push(this.position);
